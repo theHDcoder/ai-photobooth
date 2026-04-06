@@ -1,0 +1,381 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  height: 100%;
+}
+
+.header-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-section h1 {
+  font-size: 2.5rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.header-section p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.icon-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: pulse-glow 3s infinite;
+}
+
+.form-box {
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.modern-input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1rem;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.modern-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 2px rgba(123, 44, 191, 0.3);
+}
+
+/* Camera Full-screen Component */
+.camera-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.camera-fullscreen-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mirror applied inline to video only, not to preview image */
+}
+
+/* Top bar with back button overlaid on video */
+.camera-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  padding-top: calc(1rem + env(safe-area-inset-top));
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 100%);
+}
+
+.camera-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.05em;
+}
+
+/* Bottom bar with shutter/confirm overlaid on video */
+.camera-bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 2rem;
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+}
+
+/* Icon button (back, retake, etc.) */
+.camera-icon-btn {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px;
+  color: white;
+  padding: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.camera-icon-btn.large {
+  padding: 0.75rem 1.25rem;
+}
+
+.camera-icon-btn:active {
+  transform: scale(0.92);
+  background: rgba(255,255,255,0.25);
+}
+
+/* The classic circular shutter button */
+.camera-shutter-btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  animation: pulse-glow 3s infinite;
+}
+
+.camera-shutter-btn:active {
+  transform: scale(0.88);
+}
+
+.shutter-inner {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: white;
+  transition: all 0.15s ease;
+}
+
+.camera-shutter-btn:active .shutter-inner {
+  background: rgba(255,255,255,0.7);
+}
+
+/* Retake + Use Photo controls */
+.camera-confirm-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.camera-use-btn {
+  background: var(--primary-gradient);
+  color: white;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 24px rgba(123, 44, 191, 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.camera-use-btn:active {
+  transform: scale(0.95);
+}
+
+/* Loading Component */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  gap: 2.5rem;
+}
+
+/* Orb animation */
+.loading-orb-wrapper {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.loading-orb-ring.ring-1 {
+  width: 160px;
+  height: 160px;
+  border-top-color: rgba(199, 125, 255, 0.8);
+  border-right-color: rgba(199, 125, 255, 0.2);
+  animation: orb-spin 2s linear infinite;
+}
+
+.loading-orb-ring.ring-2 {
+  width: 120px;
+  height: 120px;
+  border-top-color: rgba(123, 44, 191, 0.9);
+  border-left-color: rgba(123, 44, 191, 0.3);
+  animation: orb-spin 1.4s linear infinite reverse;
+}
+
+.loading-orb-ring.ring-3 {
+  width: 80px;
+  height: 80px;
+  border-top-color: rgba(255, 255, 255, 0.5);
+  border-right-color: rgba(255, 255, 255, 0.15);
+  animation: orb-spin 1s linear infinite;
+}
+
+.loading-orb-core {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123, 44, 191, 0.6) 0%, rgba(60, 9, 108, 0.4) 100%);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: pulse-glow 2.5s ease-in-out infinite;
+  box-shadow: 0 0 30px rgba(199, 125, 255, 0.4);
+}
+
+.loading-text h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.loading-text p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@keyframes orb-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error state */
+.error-icon-wrapper {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.error-detail {
+  font-size: 0.88rem !important;
+  color: rgba(255,255,255,0.5) !important;
+  background: rgba(255,77,109,0.08);
+  border: 1px solid rgba(255,77,109,0.2);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+  word-break: break-word;
+  max-width: 320px;
+  text-align: left;
+}
+
+
+/* Result Component */
+.result-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1.2rem;
+}
+
+.result-image-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.result-composing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.final-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 24px;
+}
+
+.result-actions {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.result-action-btn {
+  flex: 1;
+}
+
+.name-highlight {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
